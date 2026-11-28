@@ -1,0 +1,116 @@
+# History files
+.Rhistory
+.Rapp.history
+
+# Session Data files
+.RData
+.RDataTmp
+
+# User-specific files
+.Ruserdata
+
+# Example code in package build process
+*-Ex.R
+
+# Output files from R CMD build
+/*.tar.gz
+
+# Output files from R CMD check
+/*.Rcheck/
+
+# RStudio files
+.Rproj.user/
+.quarto/
+
+# produced vignettes
+vignettes/*.html
+vignettes/*.pdf
+
+# OAuth2 token, see https://github.com/hadley/httr/releases/tag/v0.3
+.httr-oauth
+
+# knitr and R markdown default cache directories
+*_cache/
+/cache/
+
+# Temporary files created by R markdown
+*.utf8.md
+*.knit.md
+
+# R Environment Variables
+.Renviron
+
+# pkgdown site
+docs/
+
+# translation temp files
+po/*~
+
+# RStudio Connect folder
+rsconnect/
+
+# Positron / Posit Assistant workspace state
+.posit/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Pipeline runs (one folder per run: outputs, caches, config copies) and alerts
+runs/
+.pipeline-library/
+alerts/
+
+# Input corpus: keep only the placeholder note in rawdata/
+rawdata/*
+!rawdata/rawdata_placeholder.txt
+
+# Local intake outputs, extracted reading text, PDF backups and review artifacts
+/rawdata*_intake*/
+/rawdata*_named*/
+
+# Local launch shortcut; keep the full launcher in Git
+/00_Start.R
+
+# Detached-run console captures (the documented nohup command writes run.out)
+/run.out
+/run.err
+
+# Editor temporary files
+*~
+*.swp
+*.swo
+
+# Local assistant and account configuration
+/.agents/
+/.codex/
+/.aws/
+
+# PDFs excluded from the corpus (kept for reference, not tracked)
+rawdata_excluded/
+
+# Editor workspace file
+*.code-workspace
+
+# Default R graphics device output (step 08 opens one)
+Rplots.pdf
+
+# Assistant project notes (local only; the file stays in the project root so the assistant can read it)
+AGENTS.md
+
+# Local test corpora (zipped PDFs); not pushed to main
+test_datasets/
+
+# Private profiles: name corpus-specific readings and verbatim text; local only, not published
+/profiles/
+
+# Local-only copies of items kept out of the public release
+/local/
+
+# Holdout corpora (zip files and their unpacked runs; never committed)
+/holdouts/
+
+# Developer scripts and gold-scoring material, local only
+/dev_tool_scripts/

@@ -1,0 +1,7 @@
+k,produced,eligible,seed_ari,resample_ari,silhouette,smallest_theme,min_coherence,chosen,reason,tier
+3,3,TRUE,1,0.536,0.177,5,-0.459,FALSE,resample ARI below the floor,no_coherent_k
+4,4,TRUE,0.821,0.594,0.205,2,-0.459,FALSE,resample ARI below the floor,no_coherent_k
+5,5,TRUE,0.862,0.611,0.223,2,-0.527,TRUE,default used: no stable k reached the coherence floor,no_coherent_k
+6,6,TRUE,0.531,0.489,0.206,2,-0.527,FALSE,resample ARI below the floor,no_coherent_k
+7,6,FALSE,0.859,0.518,0.212,2,-0.875,FALSE,produced fewer themes than k,no_coherent_k
+8,7,FALSE,0.831,0.586,0.218,2,-0.781,FALSE,produced fewer themes than k,no_coherent_k

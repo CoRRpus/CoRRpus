@@ -1,0 +1,47 @@
+# Example of user-supplied entries for the step 07 text-pattern lists.
+#
+# All entries below are invented, for a made-up corpus of journal articles. They
+# show what each list is for; they will not match anything in your documents. Replace
+# them with headings, names and strings from your own corpus.
+#
+# A list in a profile or a run's execution_config.yaml REPLACES the shipped list.
+# To keep the shipped entries, copy them from R/defaults.R (pipeline_defaults()) and add yours.
+# This file can be used as a profile, as it is: profile = "example_quote_patterns"
+# (the lists sit under step_07_quotes: quote:). Each entry is a regular expression;
+# single quotes keep backslashes literal.
+
+step_07_quotes:
+  quote:
+    # Metadata and boilerplate (case-insensitive)
+    boilerplate_phrases:
+      - 'Thanks for joining us today'
+    # Section headings printed in capitals (case-SENSITIVE)
+    heading_patterns:
+      - '\bRESEARCH DESIGN AND METHODS\b'
+      - '\bTHEORETICAL BACKGROUND\b'
+      - '\bIMPLICATIONS FOR PRACTICE\b'
+    # Titles, bylines and author names (case-insensitive)
+    title_author_patterns:
+      - 'Jane Q\. Example'
+      - 'is Professor of'
+      - 'Journal of Example Studies'
+    # Passages where two PDF columns were read as one line (case-insensitive)
+    column_merge_patterns:
+      - 'results were in the first sample .* second wave'
+    # Running page headers and titles, deleted from the text before it is cut into sentences
+    # (case-insensitive); "Journal of Example Studies 12" is a header that repeats on every page
+    running_head_patterns:
+      - '\bJournal of Example Studies\s+[0-9]+\b'
+      - '\bTheoretical Background\s+[0-9]+\b'
+    # Clipped-word fragments: 2 or more hits reject the quote (case-insensitive)
+    clipped_word_fragments:
+      - '\bthe committee, which met at the highest level, was divided\b'
+    # Bios, covers and citations (case-insensitive)
+    front_matter_patterns:
+      - 'Journal of Example Studies, vol\.'
+      - 'Corresponding author'
+    # Topic words of the corpus; with 4+ title-case chunks they flag a heading
+    heading_density_terms:
+      - 'Research Design'
+      - 'Theory'
+      - 'Practice'

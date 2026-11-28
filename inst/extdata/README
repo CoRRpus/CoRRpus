@@ -1,0 +1,176 @@
+The Curiosity Cabinet
+CoRRpus example data — built 24 November 2026
+
+25 complete selected stories, essays and lectures in searchable, text-only PDFs.
+171,397 counted reading-text words; 345 PDF pages.
+PDFs total 1,325,161 bytes (1.33 MB, decimal), below the 3,000,000-byte cap.
+
+RIGHTS AND SOURCES
+
+US public domain. All selected works were first published before 1 January 1931.
+This is the geographic basis used for this dataset, not a claim that the works
+are protected everywhere else or a determination of every country's law.
+Original catalog descriptions and build notes may be freely reused under CC0 1.0:
+https://creativecommons.org/publicdomain/zero/1.0/
+
+The text source for each PDF is the Project Gutenberg ebook cited below. These
+are source acknowledgments, not branding of the PDFs. The PDFs contain no PG
+name, header, footer, licence, website link, or ebook-production notices.
+Paragraph 1.C was directly read in downloaded ebook 8486 during this build.
+PG's source-crediting guidance: https://www.gutenberg.org/policy/permission
+PG's full licence: https://www.gutenberg.org/policy/license
+
+Wikisource was used only to compare the James story against its 1905 second
+impression; no Wikisource text was substituted into the dataset. The Clark
+University Huxley site supplied bibliographic evidence only, not essay text.
+Noto Serif and Noto Sans Mono are embedded. Their SIL Open Font License and
+copyright notice are in FONT_LICENSE.txt, beside the PDFs.
+
+CATALOG
+
+catalog.csv is UTF-8 with one row per PDF. First-publication years, source-edition
+years, and lecture dates are separate fields. A blank edition year means the
+downloaded source does not identify an exact historical print edition. PG ebook
+release dates are not used as original publication dates. Source URLs, source
+hashes, PDF hashes, exact counted words and extraction notes are provided.
+
+ID | Author | Title | First published | PG ebook | Words | Pages
+---|--------|-------|-----------------|----------|-------|------
+01 | Edgar Allan Poe | The Gold-Bug | 1843 | 2147 | 13663 | 30
+02 | Edgar Allan Poe | The Purloined Letter | 1844 | 2148 | 7041 | 16
+03 | Arthur Conan Doyle | A Scandal in Bohemia | 1891 | 1661 | 8541 | 19
+04 | Arthur Conan Doyle | The Red-Headed League | 1891 | 1661 | 9117 | 19
+05 | G. K. Chesterton | The Blue Cross | 1910 | 204 | 7480 | 15
+06 | Michael Faraday | Chemical History of a Candle, Lecture I | 1861 | 14474 | 6197 | 11
+07 | Michael Faraday | Chemical History of a Candle, Lecture III | 1861 | 14474 | 5868 | 10
+08 | Michael Faraday | Chemical History of a Candle, Lecture VI | 1861 | 14474 | 6173 | 11
+09 | Thomas Henry Huxley | On a Piece of Chalk | 1868 | 16729 | 8819 | 17
+10 | Thomas Henry Huxley | On the Physical Basis of Life | 1869 | 16729 | 8482 | 17
+11 | Mark Twain | The Notorious Jumping Frog of Calaveras County | 1865 | 3189 | 2565 | 5
+12 | Mark Twain | Journalism in Tennessee | 1869 | 3189 | 2292 | 5
+13 | Mark Twain | How I Edited an Agricultural Paper | 1870 | 3189 | 2203 | 5
+14 | Washington Irving | Rip Van Winkle | 1819 | 2048 | 7252 | 14
+15 | O. Henry | The Ransom of Red Chief | 1907 | 1595 | 4161 | 9
+16 | Stephen Crane | The Open Boat | 1897 | 45524 | 9338 | 20
+17 | Jack London | To Build a Fire | 1908 | 2429 | 7096 | 12
+18 | Edgar Allan Poe | A Descent into the Maelstrom | 1841 | 2148 | 7039 | 14
+19 | Rudyard Kipling | Rikki-Tikki-Tavi | 1893 | 236 | 5787 | 12
+20 | Robert Louis Stevenson | The Bottle Imp | 1891 | 329 | 12234 | 23
+21 | W. W. Jacobs | The Monkey's Paw | 1902 | 12122 | 3944 | 10
+22 | M. R. James | Oh, Whistle, and I'll Come to You, My Lad | 1904 | 8486 | 7982 | 15
+23 | Edgar Allan Poe | The Tell-Tale Heart | 1843 | 2148 | 2146 | 5
+24 | Ambrose Bierce | An Occurrence at Owl Creek Bridge | 1890 | 13334 | 3753 | 8
+25 | Washington Irving | The Legend of Sleepy Hollow | 1820 | 2048 | 12224 | 23
+
+TEXT AND EDITION POLICY
+
+Each PDF is a complete selection from its specified source, not a shortened
+retelling. Story epigraphs, integral author notes, relevant footnotes and the
+Irving postscripts are retained. Other stories, collection prefaces, biographies,
+advertisements, and unrelated notes are excluded. The French Jumping Frog and
+its comic English retranslation are excluded. Darzee's Chant after Rikki-Tikki-
+Tavi is excluded; the story's opening epigraph is retained.
+
+Historical spelling, wording, punctuation, source underscore emphasis markers,
+and apparent source transcription quirks are retained. A uniform PDF heading
+replaces duplicate story headings where applicable. Source line/paragraph breaks
+are preserved, with layout wrapping as needed. The Gold-Bug cryptogram and tables
+and Faraday's sugar table retain monospaced alignment. Faraday's figure references
+and captions remain in the text, but the requested plain-text PDFs omit images.
+Historical page references in footnotes refer to source books, not PDF pages.
+
+To Build a Fire is the fatal 1908 version with the unnamed man, opening “Day had
+broken cold and grey.” Its selected source is the 1919 Mills & Boon impression.
+Owl Creek Bridge uses ebook 13334 and its identified 1909 edition, not ebook 375.
+Faraday uses the 1908 Chatto & Windus impression of the book first published in
+1861. Huxley uses the 1870 Lay Sermons collection. First printing of a work and
+the reading-text edition should not be treated as the same bibliographic event.
+
+James's source does not specify an edition year. Comparison with the 1905 text
+found small wording differences but no omitted narrative section. This PDF
+remains the ebook 8486 reading; it is not labeled a 1905 diplomatic edition.
+
+COUNTING AND USE
+
+Word counts are actual counts of Unicode word tokens in the prepared reading
+body, including retained notes and headings. Apostrophes and internal hyphens
+are handled as part of a token. The generated title/author/date and page-footer
+numbers are excluded. Different tokenizers may produce different counts.
+
+Each PDF begins with its title, author and historical first-publication year.
+Remove that generated heading and page-number footers when a pure reading-body
+analysis is needed. The PDFs contain no expected-theme labels. The source catalog
+is documentation; ingest the 25 PDF files rather than every file in this folder.
+
+Validation compared every page's extracted text with the prepared source text
+using two independent PDF extractors. Font embedding, text bounds, page numbers,
+file hashes and all 25 filename/PG-number mappings were checked. Every opening,
+midpoint and ending was visually reviewed, with enlarged checks of tables and
+ciphers.
+
+SOURCE EDITIONS AND DOWNLOAD LINKS
+
+PG 2147: The Works of Edgar Allan Poe, Raven Edition, Volume I; historical print year unspecified in the downloaded transcription.
+Catalog: https://www.gutenberg.org/ebooks/2147
+Downloaded: https://gutenberg.pglaf.org/2/1/4/2147/2147-0.txt
+
+PG 2148: The Works of Edgar Allan Poe, Raven Edition, Volume II; historical print year unspecified in the downloaded transcription.
+Catalog: https://www.gutenberg.org/ebooks/2148
+Downloaded: https://gutenberg.pglaf.org/2/1/4/2148/2148-0.txt
+
+PG 1661: The Adventures of Sherlock Holmes, Project Gutenberg 1661; the transcription does not identify a specific historical print edition.
+Catalog: https://www.gutenberg.org/ebooks/1661
+Downloaded: https://gutenberg.pglaf.org/1/6/6/1661/1661-0.txt
+
+PG 204: The Innocence of Father Brown, Project Gutenberg ebook 204; historical print edition unspecified in the downloaded transcription.
+Catalog: https://www.gutenberg.org/ebooks/204
+Downloaded: https://gutenberg.pglaf.org/2/0/204/204-0.txt
+
+PG 14474: The Chemical History of a Candle, edited by William Crookes; a new impression, with illustrations. London: Chatto & Windus, 1908.
+Catalog: https://www.gutenberg.org/ebooks/14474
+Downloaded: https://gutenberg.pglaf.org/1/4/4/7/14474/14474-0.txt
+
+PG 16729: Lay Sermons, Addresses, and Reviews. London: MacMillan and Co., 1870.
+Catalog: https://www.gutenberg.org/ebooks/16729
+Downloaded: https://gutenberg.pglaf.org/cache/epub/16729/pg16729.txt
+
+PG 3189: Sketches New and Old, complete collection (1875), Project Gutenberg 3189.
+Catalog: https://www.gutenberg.org/ebooks/3189
+Downloaded: https://gutenberg.pglaf.org/3/1/8/3189/3189-0.txt
+
+PG 2048: The Sketch Book of Geoffrey Crayon, Gent., revised-edition text; its authorial preface is dated Sunnyside, 1848. Project Gutenberg 2048 does not identify a separate physical print witness.
+Catalog: https://www.gutenberg.org/ebooks/2048
+Downloaded: https://gutenberg.pglaf.org/2/0/4/2048/2048-0.txt
+
+PG 1595: Whirligigs (1910), chapter VIII, Project Gutenberg 1595.
+Catalog: https://www.gutenberg.org/ebooks/1595
+Downloaded: https://gutenberg.pglaf.org/1/5/9/1595/1595-0.txt
+
+PG 45524: The Open Boat and Other Stories (London: William Heinemann, 1898), as transcribed in Project Gutenberg 45524.
+Catalog: https://www.gutenberg.org/ebooks/45524
+Downloaded: https://gutenberg.pglaf.org/4/5/5/2/45524/45524-0.txt
+
+PG 2429: Lost Face (London: Mills & Boon, 1919), fourth impression; this publisher's first issue is listed as 1916, followed by impressions in 1917, 1918 and 1919. PG's transcription credit explicitly identifies the 1919 Mills and Boon edition.
+Catalog: https://www.gutenberg.org/ebooks/2429
+Downloaded: https://gutenberg.pglaf.org/2/4/2/2429/2429-0.txt
+
+PG 236: The Jungle Book, Project Gutenberg 236. No print-edition year is identified in the text's title matter; the collection first appeared in 1894.
+Catalog: https://www.gutenberg.org/ebooks/236
+Downloaded: https://gutenberg.pglaf.org/2/3/236/236-0.txt
+
+PG 329: Island Nights' Entertainments, Project Gutenberg 329. No print-edition imprint or year is specified in the transcription's title matter.
+Catalog: https://www.gutenberg.org/ebooks/329
+Downloaded: https://gutenberg.pglaf.org/3/2/329/329-0.txt
+
+PG 12122: The Lady of the Barge and Other Stories, individual-story file; print edition date not stated within this file.
+Catalog: https://www.gutenberg.org/ebooks/12122
+Downloaded: https://gutenberg.pglaf.org/1/2/1/2/12122/12122-0.txt
+
+PG 8486: Ghost Stories of an Antiquary; no print edition date named in the source file. Compared with the 1905 second impression without substituting its text.
+Catalog: https://www.gutenberg.org/ebooks/8486
+Downloaded: https://gutenberg.pglaf.org/8/4/8/8486/8486-0.txt
+
+PG 13334: The Collected Works of Ambrose Bierce, Volume II: In the Midst of Life, 1909.
+Catalog: https://www.gutenberg.org/ebooks/13334
+Downloaded: https://gutenberg.pglaf.org/1/3/3/3/13334/13334-0.txt
+

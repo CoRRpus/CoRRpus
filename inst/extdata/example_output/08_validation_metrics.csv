@@ -1,0 +1,20 @@
+solution_id,solution_label,metric,value
+macro,Macro,documents_retained,25
+macro,Macro,clusters_excluding_noise,3
+macro,Macro,noise_documents,10
+macro,Macro,noise_rate,0.4
+macro,Macro,hdbscan_min_cluster_size,3
+macro,Macro,cluster_space,PCA-reduced normalized document embeddings
+macro,Macro,silhouette_excluding_noise,0.366453934940807
+micro,Micro,documents_retained,25
+micro,Micro,clusters_excluding_noise,8
+micro,Micro,noise_documents,4
+micro,Micro,noise_rate,0.16
+micro,Micro,hdbscan_min_cluster_size,2
+micro,Micro,cluster_space,PCA-reduced normalized document embeddings
+micro,Micro,silhouette_excluding_noise,0.360870617635815
+macro,Macro,umap_neighbors,10
+macro,Macro,cluster_pca_dimensions,12
+macro,Macro,plot_umap_dimensions,2
+macro,Macro,x_axis_label_status,Conceptual gradient label applied
+macro,Macro,y_axis_label_status,Conceptual gradient label applied

@@ -1,0 +1,58 @@
+Package: CoRRpus
+Title: Local Full-Text Pipeline for Orienting on a Qualitative Literature Corpus
+Version: 0.1.0
+Authors@R: 
+    person("Jason", "Jackson", , "maintainer@corrpus.org", role = c("aut", "cre"))
+Description: Orients on a corpus of PDF readings, maps readings to themes,
+    extracts quotable passages and independently checks the theme structure,
+    using sentence embeddings computed locally. Human review is expected
+    between steps.
+License: MIT + file LICENSE
+URL: https://github.com/CoRRpus/CoRRpus
+BugReports: https://github.com/CoRRpus/CoRRpus/issues
+Depends: R (>= 4.1.0)
+Imports:
+    callr,
+    cluster,
+    data.table,
+    dbscan,
+    dplyr,
+    fs,
+    ggplot2,
+    ggrepel,
+    glue,
+    graphics,
+    grDevices,
+    grid,
+    magrittr,
+    MASS,
+    Matrix,
+    onnxr (>= 0.1.2),
+    pdftools,
+    purrr,
+    readr,
+    rlang,
+    sbert (>= 0.5.8),
+    scales,
+    stats,
+    stringr,
+    tibble,
+    tidyr,
+    tidytext,
+    tools,
+    utils,
+    uwot,
+    yaml
+Suggests:
+    knitr,
+    pkgload,
+    png,
+    rmarkdown,
+    tesseract,
+    testthat (>= 3.0.0),
+    tidyverse,
+    withr
+VignetteBuilder: knitr
+Config/testthat/edition: 3
+Encoding: UTF-8
+Config/roxygen2/version: 8.1.1

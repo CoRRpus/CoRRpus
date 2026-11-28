@@ -1,0 +1,6 @@
+theme,cluster,label_source,subthemes,rationale,theme_number,name_confidence
+Candle Flame,1,phrase,Solid Substance; Perfectly Pure; Goes on Burning; Sulphuric Acid; Vaporous Condition,Label is the best-scoring keyphrase of the theme.,1,normal
+Carbonic Acid,4,phrase,Carbonate of Lime; Careful Examination; Independent Organisms; Mere Mineral; Magnifying Power,Label is the best-scoring keyphrase of the theme.,2,normal
+Darkness,3,similarity,Horror; Flung; Passage; Fallen; Desolate,Label is the phrase closest to the theme's centre among phrases its PDFs use (no phrase scored close enough on its own evidence).,3,low
+Moment's Notice,5,similarity,Rang the Bell; Exalted Station; Yes Sir; Gas Lit,Label is the phrase closest to the theme's centre among phrases its PDFs use (no phrase scored close enough on its own evidence).,4,low
+War Whoop,2,phrase,Hind Legs; Kill; Snake; Careful; Awful,Label is the best-scoring keyphrase of the theme.,5,normal

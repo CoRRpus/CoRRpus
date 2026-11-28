@@ -1,0 +1,144 @@
+run_id: 20261128_162403_full
+git_commit: ~
+git_uncommitted_changes: ~
+user_config_md5: ~
+profile: none
+profile_md5: ~
+started_at: 2026-11-28 16:24:05
+steps:
+  '01':
+    status: ok
+    seconds: 380.7
+    timings:
+      stage_seconds:
+        text_extraction: 4.24
+        chunk_embedding: 314.53
+        num_themes_selection: 1.35
+        stability_initial: 0.32
+        initial_naming: 27.73
+        merge_trials: 8.67
+        report_terms: 5.12
+      total_seconds: 378.34
+      initial_naming_parts:
+        centres_and_lean: 0.01
+        log_odds: 0.99
+        candidate_stop_word_spread: 0.14
+        candidate_ngram_table: 1.52
+        candidate_pool: 0.55
+        candidate_term_filter: 0.14
+        candidate_sbert_encode: 20.39
+        candidate_evidence_assembly: 0.02
+        candidate_phrase_scores: 1.01
+        candidate_coverage: 0.54
+        candidate_centre_similarity: 0.03
+        candidate_term_features: 0.39
+        name_candidates_and_embedding: 24.76
+        name_scoring: 1.74
+        name_picking: 0.24
+        name_all_themes_total: 27.73
+      merge_trials:
+        n_trials: 4
+        n_accepted: 0
+        naming_seconds: 8.66
+        coverage_seconds: 0.0
+        trials:
+        - absorbed_documents: 4
+          accepted: no
+          naming_seconds: 2.25
+          coverage_seconds: 0.0
+          total_seconds: 2.25
+          naming_parts:
+            centres_and_lean: 0.0
+            candidate_stop_word_spread: 0.0
+            candidate_ngram_table: 0.03
+            candidate_pool: 0.39
+            candidate_term_filter: 0.05
+            candidate_sbert_encode: 0.0
+            candidate_evidence_assembly: 0.01
+            candidate_phrase_scores: 0.0
+            candidate_coverage: 0.37
+            candidate_centre_similarity: 0.02
+            candidate_term_features: 0.38
+            name_candidates_and_embedding: 1.3
+            name_scoring: 0.81
+            name_picking: 0.12
+            name_all_themes_total: 2.24
+        - absorbed_documents: 4
+          accepted: no
+          naming_seconds: 2.27
+          coverage_seconds: 0.0
+          total_seconds: 2.27
+          naming_parts:
+            centres_and_lean: 0.02
+            candidate_stop_word_spread: 0.0
+            candidate_ngram_table: 0.01
+            candidate_pool: 0.29
+            candidate_term_filter: 0.04
+            candidate_sbert_encode: 0.0
+            candidate_evidence_assembly: 0.19
+            candidate_phrase_scores: 0.0
+            candidate_coverage: 0.35
+            candidate_centre_similarity: 0.02
+            candidate_term_features: 0.39
+            name_candidates_and_embedding: 1.32
+            name_scoring: 0.84
+            name_picking: 0.1
+            name_all_themes_total: 2.27
+        - absorbed_documents: 11
+          accepted: no
+          naming_seconds: 2.06
+          coverage_seconds: 0.0
+          total_seconds: 2.06
+          naming_parts:
+            centres_and_lean: 0.01
+            candidate_stop_word_spread: 0.0
+            candidate_ngram_table: 0.01
+            candidate_pool: 0.27
+            candidate_term_filter: 0.04
+            candidate_sbert_encode: 0.0
+            candidate_evidence_assembly: 0.01
+            candidate_phrase_scores: 0.0
+            candidate_coverage: 0.37
+            candidate_centre_similarity: 0.02
+            candidate_term_features: 0.38
+            name_candidates_and_embedding: 1.11
+            name_scoring: 0.82
+            name_picking: 0.12
+            name_all_themes_total: 2.06
+        - absorbed_documents: 11
+          accepted: no
+          naming_seconds: 2.08
+          coverage_seconds: 0.0
+          total_seconds: 2.08
+          naming_parts:
+            centres_and_lean: 0.0
+            candidate_stop_word_spread: 0.0
+            candidate_ngram_table: 0.01
+            candidate_pool: 0.27
+            candidate_term_filter: 0.04
+            candidate_sbert_encode: 0.0
+            candidate_evidence_assembly: 0.03
+            candidate_phrase_scores: 0.0
+            candidate_coverage: 0.35
+            candidate_centre_similarity: 0.02
+            candidate_term_features: 0.5
+            name_candidates_and_embedding: 1.25
+            name_scoring: 0.71
+            name_picking: 0.12
+            name_all_themes_total: 2.08
+  '04':
+    status: ok
+    seconds: 1.7
+  '06':
+    status: ok
+    seconds: 3.4
+  '07':
+    status: ok
+    seconds: 455.1
+  08:
+    status: ok
+    seconds: 275.6
+theme_mode: discovery
+themes_source: step 01 draft codebook
+on_unreadable_pdf: stop
+finished_at: 2026-11-28 16:42:42

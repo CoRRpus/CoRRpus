@@ -1,0 +1,192 @@
+---
+title: "The Curiosity Cabinet: an example run, compared with the themes expected"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{The Curiosity Cabinet: an example run, compared with the themes expected}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+out_dir <- system.file("extdata", "example_output", package = "CoRRpus")
+show_png <- function(file, alt) {
+  # Embedded as a data URI, so the page does not depend on where the package is installed
+  knitr::asis_output(sprintf('<img src="%s" alt="%s" style="width:100%%;">',
+                             knitr::image_uri(file.path(out_dir, "figures", file)), alt))
+}
+read_out <- function(file) read.csv(file.path(out_dir, file), stringsAsFactors = FALSE, check.names = FALSE)
+```
+
+The package ships 25 public-domain stories, essays and lectures (1819 to 1910) in `inst/extdata/`,
+with a catalog of their authors and first-publication years, and the saved result of one run on them
+in `inst/extdata/example_output/`. This vignette reads that saved result and compares it with the
+themes the corpus was built to have. It does not run the pipeline: a run takes about 16 minutes
+(step 01 about 5, mostly embedding the text), needs the sentence-embedding model, and is not
+something to repeat while building documentation.
+
+## Running the example
+
+With the neutral defaults and no profile (shown, not run when the vignette is built):
+
+```r
+library(CoRRpus)
+src <- system.file("extdata", package = "CoRRpus")
+run <- run_pipeline(src, output_dir = "corrpus_runs")
+```
+
+Run `check_pipeline_setup()` first; it reports a missing ONNX runtime or embedding model (see the README). The saved result is run `20261128_162403_full`. `run_info.yaml` records the code version and the
+time each step took.
+
+```{r run-info}
+info <- yaml::read_yaml(file.path(out_dir, "run_info.yaml"))
+data.frame(step = names(info$steps),
+           status = vapply(info$steps, function(s) s$status, character(1)),
+           row.names = NULL)
+```
+
+## What the corpus was built to have
+
+Before the run, the 25 PDFs were sorted by hand into five groups of five, and some guesses were
+written down so that the comparison would be honest:
+
+| Group | Documents |
+|---|---|
+| Mysteries and detectives | Poe's Gold-Bug and Purloined Letter, two Sherlock Holmes stories, The Blue Cross |
+| Science explained | three Faraday candle lectures, two Huxley essays |
+| Humor and tall tales | three Twain sketches, Rip Van Winkle, The Ransom of Red Chief |
+| People against nature | The Open Boat, To Build a Fire, The Maelstrom, Rikki-Tikki-Tavi, The Bottle Imp |
+| Ghosts and the uncanny | The Monkey's Paw, Oh Whistle, The Tell-Tale Heart, Owl Creek Bridge, Sleepy Hollow |
+
+The guesses: the three Faraday lectures cluster together; the Poe tales split by mood and not by
+these groups (the Tell-Tale Heart toward the mysteries, the Maelstrom toward the ghosts); the Doyle
+and Chesterton stories may separate from the Poe detective tales; Rikki-Tikki-Tavi may land with the
+science pieces because it is about animals; The Bottle Imp may land with the ghosts. The pipeline
+might choose a different number of themes than five.
+
+## What step 01 found
+
+```{r outline}
+outline <- read_out("01_theme_outline.csv")
+outline <- outline[order(outline$theme_number), ]
+knitr::kable(outline[, c("theme_number", "theme", "label_source", "name_confidence")],
+             row.names = FALSE)
+```
+
+A name from a `phrase` is the best-scoring keyphrase of the theme. A `similarity` name is the phrase
+(or, for "Darkness", the noun a phrase such as "the darkness" sets off) closest to the theme's
+centre when no phrase scored close enough, and it is marked low confidence. Read the representative
+chunks before relying on any name.
+
+```{r crosstab}
+docs <- read_out("01_document_themes.csv")
+knitr::kable(as.data.frame.matrix(table(docs$expected_group, docs$found_theme)),
+             caption = "Documents by expected group (rows) and found theme (columns).")
+```
+
+```{r members}
+members <- aggregate(pdf ~ found_theme, docs,
+                     function(x) paste(sub("\\.pdf$", "", sub("^[0-9]+_", "", x)), collapse = "; "))
+knitr::kable(members, col.names = c("Found theme", "Documents"))
+```
+
+## Comparing with the expectations
+
+```{r agreement}
+sizes <- sort(table(docs$found_theme), decreasing = TRUE)
+purity <- sum(apply(table(docs$expected_group, docs$found_theme), 2, max)) / nrow(docs)
+c(themes_found = length(sizes), largest_theme = max(sizes), purity = round(purity, 2))
+```
+
+The five themes do not match the five groups. Purity (the share of documents that sit with the
+majority group of their found theme) is a rough number because three of the five found themes are
+small, but the table above shows where the disagreement is.
+
+What matched:
+
+- The three Faraday lectures cluster together.
+- The Poe tales split by mood and not by the hand-made groups: Gold-Bug, the Tell-Tale Heart and the
+  Maelstrom go to "Darkness", the Purloined Letter to the detectives.
+- The Bottle Imp lands with the ghosts.
+
+What did not:
+
+- The science group splits in two, Faraday and Huxley.
+- The people-against-nature group does not hold: four of its stories join the ghosts in "Darkness"
+  and Rikki-Tikki-Tavi joins the humor.
+- Gold-Bug leaves the mysteries and Rip Van Winkle leaves the humor.
+- The Doyle and Chesterton stories did not separate from the Purloined Letter.
+- The Tell-Tale Heart was expected toward the mysteries and went to the ghostly theme.
+- Rikki-Tikki-Tavi did not go with the science pieces.
+
+The pipeline groups by word use, and a gothic atmosphere runs through stories that were placed in
+three different hand-made groups. Read the five themes as a coarse grouping by setting and
+vocabulary (outdoors and gothic, comic, detective, laboratory) and not as the genre groups the
+corpus was built around.
+
+## How many themes, and how firm
+
+```{r k-selection}
+sel <- read_out("01_num_themes_selection.csv")
+knitr::kable(sel[, c("k", "produced", "eligible", "resample_ari", "silhouette", "min_coherence",
+                     "chosen", "tier")], digits = 3)
+```
+
+No `k` reached the coherence floor (the minimum coherence is negative for every `k`), so the default
+of 5 was used. The resample stability at 5 is `r round(sel$resample_ari[sel$chosen], 2)`, just above
+its floor of 0.6. These are sanity checks and not significance tests; a corpus of 25 short texts
+is a hard case for them.
+
+## Step 06: the reading map
+
+Step 06 places each document by publication year (horizontal) and dominant theme (vertical); the
+bubble size shows how strongly the document relates to its theme. The titles are the defaults and
+the plot is saved as a PDF in the run folder; this is a PNG copy.
+
+```{r reading-map, echo = FALSE}
+show_png("06_reading_map.png", "Reading map of the 25 documents by year and theme")
+```
+
+## Step 07: the top quotes
+
+Step 07 ranks passages in each document by how well they represent the document's theme. The table
+shows the best-ranked quote of the two best-matching documents in each theme, cut to 200
+characters; the full list is `07_top_quotes.csv` in the saved output (and a PDF in a run folder).
+
+```{r quotes}
+quotes <- read_out("07_top_quotes.csv")
+best <- quotes[quotes$final_rank == 1, ]
+best <- best[order(best$main_theme, -best$theme_similarity), ]
+best <- do.call(rbind, lapply(split(best, best$main_theme), head, 2))
+cut_at_word <- function(x, n = 200) {
+  ifelse(nchar(x) <= n, x, paste0(sub("\\s+\\S*$", "", substr(x, 1, n)), " ..."))
+}
+knitr::kable(data.frame(Theme = best$main_theme, Document = best$article,
+                        Similarity = round(best$theme_similarity, 2),
+                        Quote = cut_at_word(gsub("\\s+", " ", best$quote))),
+             row.names = FALSE)
+```
+
+## The independent check in step 08
+
+Step 08 clusters the documents again from the raw PDFs, at several resolutions, without using step
+01's themes. The table lists its coarsest (macro) and finest (micro) solutions.
+
+```{r verify}
+vm <- read_out("08_validation_metrics.csv")
+vm <- vm[vm$metric %in% c("clusters_excluding_noise", "noise_documents"), ]
+knitr::kable(reshape(vm[, c("solution_label", "metric", "value")], idvar = "solution_label",
+                     timevar = "metric", direction = "wide"),
+             col.names = c("Resolution", "Clusters", "Documents left out as noise"), row.names = FALSE)
+```
+
+```{r verify-map, echo = FALSE}
+show_png("08_macro_cluster_map.png", "Step 08 macro cluster map of the documents")
+```
+
+The map is the macro solution on two axes of the reduced embedding space (the axis labels are
+words that load on them); documents in gray are left out as noise, and the cluster labels are
+automated and provisional.
+
+It is an independent check on the grouping and not a second set of themes; its numbers are in
+`08_cluster_summary.csv` and `08_validation_metrics.csv` in the saved output.

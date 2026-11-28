@@ -1,0 +1,45 @@
+# Generic premise probes for scout step 01 (scout_premise_probes_enabled).
+# One plain sentence per premise, written to be course-neutral: a mix of story
+# premises and expository topics. Edit, add or remove entries freely; a profile
+# can point scout_premise_probe_file at its own file.
+probes:
+  - id: time_travel
+    text: A person travels through time to the past or the future and meets a different age.
+  - id: alien_invasion
+    text: Creatures from another world invade and attack the Earth.
+  - id: space_voyage
+    text: A voyage to another planet or through outer space.
+  - id: supernatural_menace
+    text: A frightening unseen or monstrous presence terrorises people.
+  - id: dangerous_invention
+    text: A scientist's invention or experiment has dangerous consequences.
+  - id: utopia_or_tyranny
+    text: A society is organised under an ideal or an oppressive political system.
+  - id: war_and_soldiers
+    text: War and its effect on soldiers and civilians.
+  - id: crime_and_justice
+    text: A crime, an investigation or a trial and the pursuit of justice.
+  - id: love_and_family
+    text: Love, marriage and family relationships.
+  - id: wilderness_and_nature
+    text: Life in the wilderness and the natural environment.
+  - id: faith_and_belief
+    text: Religion, faith and moral belief.
+  - id: leadership_decisions
+    text: Leaders make decisions under uncertainty and ambiguity.
+  - id: authority_and_conflict
+    text: Conflict between individuals or institutions over authority and power.
+  - id: organisational_change
+    text: How organisations and their cultures form, adapt and change.
+  - id: professional_ethics
+    text: The ethical duties and standards of a profession.
+  - id: communication_persuasion
+    text: Communication, persuasion and negotiation between parties.
+  - id: technology_and_society
+    text: How science and technology change society and work.
+  - id: economics_and_trade
+    text: Money, trade, markets and economic life.
+  - id: education_and_learning
+    text: Education, teaching and how people learn.
+  - id: health_and_illness
+    text: Health, illness and medicine.

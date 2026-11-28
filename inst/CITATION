@@ -1,0 +1,9 @@
+bibentry("Manual",
+  title = "CoRRpus: Local Full-Text Pipeline for Orienting on a Qualitative Literature Corpus",
+  author = person("Jason", "Jackson"),
+  year = "2026",
+  note = paste("R package version", meta$Version),
+  url = "https://github.com/CoRRpus/CoRRpus",
+  textVersion = paste0("Jackson J (2026). CoRRpus: Local Full-Text Pipeline for Orienting on a Qualitative ",
+                       "Literature Corpus. R package version ", meta$Version, ". https://github.com/CoRRpus/CoRRpus")
+)

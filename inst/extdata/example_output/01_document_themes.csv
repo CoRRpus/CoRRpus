@@ -1,0 +1,26 @@
+id,pdf,run_file,expected_group,cluster,found_theme,cohesion
+01,01_Poe_The_Gold_Bug.pdf,Poe_1843a.pdf,mysteries and detectives,3,Darkness,0.619
+02,02_Poe_The_Purloined_Letter.pdf,Poe_1844.pdf,mysteries and detectives,5,Moment's Notice,1
+03,03_Doyle_A_Scandal_in_Bohemia.pdf,Doyle_1891a.pdf,mysteries and detectives,5,Moment's Notice,1
+04,04_Doyle_The_Red_Headed_League.pdf,Doyle_1891b.pdf,mysteries and detectives,5,Moment's Notice,1
+05,05_Chesterton_The_Blue_Cross.pdf,Chesterton_1910.pdf,mysteries and detectives,5,Moment's Notice,1
+06,06_Faraday_Chemical_History_of_a_Candle_Lecture_I.pdf,Faraday_1861b.pdf,science explained,1,Candle Flame,1
+07,07_Faraday_Chemical_History_of_a_Candle_Lecture_III.pdf,Faraday_1861a.pdf,science explained,1,Candle Flame,1
+08,08_Faraday_Chemical_History_of_a_Candle_Lecture_VI.pdf,Faraday_1861c.pdf,science explained,1,Candle Flame,1
+09,09_Huxley_On_a_Piece_of_Chalk.pdf,Huxley_1868.pdf,science explained,4,Carbonic Acid,0.935
+10,10_Huxley_On_the_Physical_Basis_of_Life.pdf,Huxley_1869.pdf,science explained,4,Carbonic Acid,0.935
+11,11_Twain_The_Notorious_Jumping_Frog_of_Calaveras_County.pdf,Twain_1865.pdf,humor and tall tales,2,War Whoop,0.877
+12,12_Twain_Journalism_in_Tennessee.pdf,Twain_1869.pdf,humor and tall tales,2,War Whoop,0.814
+13,13_Twain_How_I_Edited_an_Agricultural_Paper.pdf,Twain_1870.pdf,humor and tall tales,2,War Whoop,0.79
+14,14_Irving_Rip_Van_Winkle.pdf,Irving_1819.pdf,humor and tall tales,3,Darkness,0.699
+15,15_O_Henry_The_Ransom_of_Red_Chief.pdf,Henry_1907.pdf,humor and tall tales,2,War Whoop,0.848
+16,16_Crane_The_Open_Boat.pdf,Crane_1897.pdf,people against nature,3,Darkness,0.531
+17,17_London_To_Build_a_Fire.pdf,London_1908.pdf,people against nature,3,Darkness,0.697
+18,18_Poe_A_Descent_into_the_Maelstrom.pdf,Poe_1841.pdf,people against nature,3,Darkness,0.473
+19,19_Kipling_Rikki_Tikki_Tavi.pdf,Kipling_1893.pdf,people against nature,2,War Whoop,0.738
+20,20_Stevenson_The_Bottle_Imp.pdf,Stevenson_1891.pdf,people against nature,3,Darkness,0.721
+21,21_Jacobs_The_Monkey_s_Paw.pdf,Jacobs_1902.pdf,ghosts and the uncanny,3,Darkness,0.659
+22,22_James_Oh_Whistle_and_I_ll_Come_to_You_My_Lad.pdf,James_1904.pdf,ghosts and the uncanny,3,Darkness,0.499
+23,23_Poe_The_Tell_Tale_Heart.pdf,Poe_1843b.pdf,ghosts and the uncanny,3,Darkness,0.696
+24,24_Bierce_An_Occurrence_at_Owl_Creek_Bridge.pdf,Bierce_1890.pdf,ghosts and the uncanny,3,Darkness,0.724
+25,25_Irving_The_Legend_of_Sleepy_Hollow.pdf,Irving_1820.pdf,ghosts and the uncanny,3,Darkness,0.695
