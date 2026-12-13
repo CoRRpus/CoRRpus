@@ -31,3 +31,6 @@
 ^\.github$
 ^\.gitattributes$
 ^tests/testthat/alerts$
+^_pkgdown\.yml$
+^docs$
+^pkgdown$

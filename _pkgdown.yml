@@ -1,0 +1,39 @@
+url: https://corrpus.org/
+
+template:
+  bootstrap: 5
+
+navbar:
+  structure:
+    left: [intro, reference, articles, guide, news]
+    right: [search, github]
+  components:
+    guide:
+      text: User guide (PDF)
+      href: Pipeline_User_Guide.pdf
+
+reference:
+  - title: Run a pipeline
+    desc: Start here. check_pipeline_setup() reports what is missing and installs nothing.
+    contents:
+      - check_pipeline_setup
+      - run_pipeline
+  - title: Individual steps
+    contents:
+      - run_intake
+      - run_scout_corpus_orientation
+      - run_reading_map
+      - run_quote_extraction
+      - run_verify_cluster_validation
+  - title: Settings and profiles
+    contents:
+      - pipeline_defaults
+      - resolve_config
+      - load_run_config
+      - read_profile
+      - merge_profile
+      - write_run_config
+  - title: Run folders
+    contents:
+      - run_dir
+      - run_path
