@@ -717,7 +717,7 @@ P00_MIN_YEAR <- 1500L                  # earliest accepted year
     month_end=if(length(x)>1L) x[2L] else NA_integer_,day=if(length(x)>2L) x[3L] else NA_integer_,
     precision=c("year","month","day")[length(x)],evidence=s,source=source,conflict=FALSE)
 }
-# A printed document code ending a line (e.g. H10-05) is also a report number.
+# A printed document code ending a line (e.g. R10-05) is also a report number.
 .p00_document_code_pattern <- "(?<![A-Za-z0-9-])[A-Z][A-Z0-9]{1,5}-[0-9]{1,4}$"
 .p00_document_codes <- function(text) {
   text <- trimws(text);regmatches(text,regexpr(.p00_document_code_pattern,text,perl=TRUE))

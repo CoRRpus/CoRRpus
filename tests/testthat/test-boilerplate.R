@@ -8,7 +8,7 @@ bp_vocab <- unique(replicate(900, paste(sample(letters, 7, replace = TRUE), coll
 bp_words <- function(n) paste(sample(bp_vocab, n, replace = TRUE), collapse = " ")
 
 bp_cover <- function(i){
-  sprintf("CoRRpus / HUMANITIES 10 H10-%02d %s Translated by %s Fall %d reading list Contents 1 Contents",
+  sprintf("CoRRpus / READINGS 10 R10-%02d %s Translated by %s Fall %d reading list Contents 1 Contents",
           i, bp_words(3), bp_words(2), sample(2026:2029, 1))
 }
 
@@ -37,7 +37,7 @@ test_that("bp_scan flags nothing below 5 documents even when all carry the cover
 
 test_that("digits are normalised, so numbered and dated covers match as one sequence", {
   flags <- bp_scan(bp_docs(10, with_cover = 10))
-  expect_true("corrpus / humanities 0 h0-0" %in% flags)
+  expect_true("corrpus / readings 0 r0-0" %in% flags)
   expect_true("fall 0 reading list contents" %in% flags)
 })
 
