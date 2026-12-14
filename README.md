@@ -67,6 +67,7 @@ Read the alert file and the outline first. The flags in `01_scout/csv/SCOUT_Run_
 
 ## More
 
+- Website: https://corrpus.org/ (reference pages, the Curiosity Cabinet article, the changelog and the PDF guide)
 - [further_reference.md](https://github.com/CoRRpus/CoRRpus/blob/main/inst/doc/further_reference.md): input and intake details, how themes are found and checked, text cleaning, what a run writes, and settings and profiles
 - `vignette("curiosity-cabinet")`: the example run in detail
 - `Guide/Pipeline_User_Guide.md`: user guide
