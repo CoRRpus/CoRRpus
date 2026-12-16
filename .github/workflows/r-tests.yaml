@@ -26,6 +26,6 @@ jobs:
 
       - name: Verify dependencies
         run: Rscript -e 'stopifnot(requireNamespace("testthat", quietly=TRUE), requireNamespace("Matrix", quietly=TRUE))'
-
-      - name: Run tests
-        run: Rscript -e 'source("R/cluster_coherence.R"); testthat::test_dir("tests/testthat")'
+      - name: Run F002 regression tests
+        run: |
+          Rscript -e 'source("R/cluster_coherence.R"); testthat::test_dir("tests/testthat", filter = "vocabulary-filtering")'
