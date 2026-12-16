@@ -45,7 +45,9 @@ cluster_top_words <- function(doc_tokens, cluster, stop_words){
     log_odds <- log((in_c + p) / (sum(in_c) + COHERENCE_LOG_ODDS_PRIOR - in_c - p)) - log((out_c + p) / (sum(out_c) + COHERENCE_LOG_ODDS_PRIOR - out_c - p))
     z <- log_odds / sqrt(1 / (in_c + p) + 1 / (out_c + p))
     z[!(total >= COHERENCE_WORD_MIN_TOTAL & docs_c >= min(COHERENCE_WORD_MIN_DOCS, length(ix)) & in_c > 0)] <- -Inf
-    head(vocab[order(-z)], COHERENCE_TOP_WORDS)
+    eligible <- which(is.finite(z))
+ranked <- eligible[order(-z[eligible])]
+head(vocab[ranked], COHERENCE_TOP_WORDS)
   })
 }
 

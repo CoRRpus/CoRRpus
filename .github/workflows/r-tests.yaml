@@ -1,0 +1,31 @@
+name: R Tests
+
+on:
+  push:
+    branches:
+      - fix/F002-vocabulary-filtering
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          extra-packages: |
+            any::testthat
+            any::Matrix
+          needs: check
+
+      - name: Verify dependencies
+        run: Rscript -e 'stopifnot(requireNamespace("testthat", quietly=TRUE), requireNamespace("Matrix", quietly=TRUE))'
+      - name: Run F002 regression tests
+        run: |
+          Rscript -e 'source("R/cluster_coherence.R"); testthat::test_dir("tests/testthat", filter = "vocabulary-filtering")'
